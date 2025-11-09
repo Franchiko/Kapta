@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* global styles */
+html, body, #root { height: 100%; }
+body { @apply bg-gray-50; }
+
+/* Component-specific styles (moved into Tailwind's components layer) */
+@layer components {
+	.acd-header { background-color: #0E4CB0; }
+	.acd-primary { color: #0E4CB0; }
+	.acd-primary-bg { background-color: #0E4CB0; }
+	.acd-primary-border { border-color: #0E4CB0; }
+	.acd-gradient-summary { background: linear-gradient(to right, rgba(14, 76, 176, 0.1), rgba(14, 76, 176, 0.15)); }
+	.acd-gradient-total { background-color: rgba(14, 76, 176, 0.1); border-color: rgba(14, 76, 176, 0.3); }
+	.acd-hover-bg { transition: background-color .12s ease; }
+	.acd-dashed { border-style: dashed; }
+	.acd-soft-bg { background-color: rgba(14, 76, 176, 0.05); }
+	.acd-table-total { background-color: rgba(14, 76, 176, 0.1); border-color: rgba(14, 76, 176, 0.3); }
+	.acd-total-value { color: #0E4CB0; }
+
+	/* Accessibility helpers */
+	.visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+}

@@ -1,0 +1,1 @@
+src entry files: App.tsx, main.tsx, styles/index.css

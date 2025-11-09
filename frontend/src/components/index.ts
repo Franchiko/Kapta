@@ -1,0 +1,7 @@
+export { default as ImageUploader } from './ImageUploader'
+export { default as AppControlDepositos } from './AppControlDepositos'
+export { default as TarjetaLote } from './TarjetaLote'
+export { default as TarjetaPapeleta } from './TarjetaPapeleta'
+export { default as VistaLista } from './VistaLista'
+export { default as VistaNuevoLote } from './VistaNuevoLote'
+export { default as VistaDetalle } from './VistaDetalle'

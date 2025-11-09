@@ -1,0 +1,1 @@
+Componentes UI: ImageUploader.tsx (demo)
