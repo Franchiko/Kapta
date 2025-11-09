@@ -27,21 +27,21 @@ export default function TarjetaLote({ lote, onVerDetalle }: { lote: Lote; onVerD
 
         <div className="flex justify-between text-sm">
           <span className="text-gray-600">Total papeletas:</span>
-          <span className="font-semibold acd-primary">${lote.totalPapeletas.toFixed(2)}</span>
+          <span className="font-semibold acd-primary">${lote.totalPapeletas.toLocaleString('es-CL')}</span>
         </div>
 
         <div className="flex justify-between text-sm">
           <span className="text-gray-600">Total reporte:</span>
-          <span className="font-semibold acd-primary">${lote.totalReporte.toFixed(2)}</span>
+          <span className="font-semibold acd-primary">${lote.totalReporte.toLocaleString('es-CL')}</span>
         </div>
 
         <div className="flex justify-between text-sm pt-2 border-t">
           <span className="text-gray-600">Diferencia:</span>
           <span className={`font-bold ${tieneDiferencia ? 'text-red-600' : 'text-green-600'}`}>
             {tieneDiferencia ? (
-              <span className="flex items-center gap-1"><AlertCircle size={16} />${Math.abs(lote.diferencia).toFixed(2)}</span>
+              <span className="flex items-center gap-1"><AlertCircle size={16} />${Math.abs(lote.diferencia).toLocaleString('es-CL')}</span>
             ) : (
-              <span className="flex items-center gap-1"><CheckCircle size={16} />$0.00</span>
+              <span className="flex items-center gap-1"><CheckCircle size={16} />$0</span>
             )}
           </span>
         </div>

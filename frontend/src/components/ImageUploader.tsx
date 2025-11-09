@@ -11,19 +11,54 @@ export default function ImageUploader({ loteId }: { loteId?: number }) {
   }, [loteId])
 
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files && e.target.files[0]
-    if (!file) return
-    const reader = new FileReader()
+    const files = e.target.files
+    if (!files || files.length === 0) return
     setLoading(true)
-    reader.onload = () => {
-      const data = String(reader.result || '')
-      const item = addImageForLote(loteId, { name: file.name, data })
-      setImages(prev => [item, ...prev])
+    // process files sequentially
+    ;(async () => {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i]
+        try {
+          const data = await resizeFileToDataUrl(file, 1280, 0.8)
+          const item = addImageForLote(loteId, { name: file.name, data })
+          setImages(prev => [item, ...prev])
+        } catch (err) {
+          console.error('File processing error', err)
+        }
+      }
       setLoading(false)
       ;(e.target as HTMLInputElement).value = ''
-    }
-    reader.onerror = () => { console.error('File read error'); setLoading(false) }
-    reader.readAsDataURL(file)
+    })()
+  }
+
+  function resizeFileToDataUrl(file: File, maxWidth = 1280, quality = 0.8): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => {
+        const img = new Image()
+        img.onload = () => {
+          const ratio = Math.min(1, maxWidth / img.width)
+          const cw = Math.round(img.width * ratio)
+          const ch = Math.round(img.height * ratio)
+          const canvas = document.createElement('canvas')
+          canvas.width = cw
+          canvas.height = ch
+          const ctx = canvas.getContext('2d')
+          if (!ctx) return reject(new Error('Canvas not supported'))
+          ctx.drawImage(img, 0, 0, cw, ch)
+          try {
+            const dataUrl = canvas.toDataURL('image/jpeg', quality)
+            resolve(dataUrl)
+          } catch (e) {
+            reject(e)
+          }
+        }
+        img.onerror = (err) => reject(err)
+        img.src = String(reader.result)
+      }
+      reader.onerror = (err) => reject(err)
+      reader.readAsDataURL(file)
+    })
   }
 
   function handleRemove(id: string) {

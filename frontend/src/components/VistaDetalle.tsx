@@ -114,12 +114,12 @@ export default function VistaDetalle({ id }: { id?: number | undefined }){
                       <td className="px-3 py-2">{index + 1}</td>
                       <td className="px-3 py-2 font-mono">{p.numero}</td>
                       <td className="px-3 py-2">{p.fecha}</td>
-                      <td className="px-3 py-2 text-right font-semibold">${p.monto.toFixed(2)}</td>
+                      <td className="px-3 py-2 text-right font-semibold">${p.monto.toLocaleString('es-CL')}</td>
                     </tr>
                   ))}
                   <tr className="border-t-2 font-bold acd-table-total">
                     <td colSpan={3} className="px-3 py-3 text-gray-700">TOTAL</td>
-                    <td className="px-3 py-3 text-right text-lg acd-total-value">${loteEjemplo.totalPapeletas.toFixed(2)}</td>
+                    <td className="px-3 py-3 text-right text-lg acd-total-value">${loteEjemplo.totalPapeletas.toLocaleString('es-CL')}</td>
                   </tr>
                 </tbody>
               </table>
@@ -129,9 +129,9 @@ export default function VistaDetalle({ id }: { id?: number | undefined }){
           <div className="bg-gradient-to-r from-green-50 to-green-100 rounded-lg shadow-lg p-6">
             <h3 className="text-lg font-bold text-gray-800 mb-4">Comparación</h3>
             <div className="space-y-3">
-              <div className="flex justify-between"><span className="text-gray-700 font-semibold">Total papeletas:</span><span className="text-lg font-bold">${loteEjemplo.totalPapeletas.toFixed(2)}</span></div>
-              <div className="flex justify-between"><span className="text-gray-700 font-semibold">Total reporte:</span><span className="text-lg font-bold">${loteEjemplo.totalReporte.toFixed(2)}</span></div>
-              <div className="flex justify-between pt-3 border-t-2 border-green-200"><span className="text-gray-700 font-semibold">Diferencia:</span><span className="text-xl font-bold text-green-600 flex items-center gap-2"><CheckCircle size={20} />$0.00 ✓</span></div>
+              <div className="flex justify-between"><span className="text-gray-700 font-semibold">Total papeletas:</span><span className="text-lg font-bold">${loteEjemplo.totalPapeletas.toLocaleString('es-CL')}</span></div>
+              <div className="flex justify-between"><span className="text-gray-700 font-semibold">Total reporte:</span><span className="text-lg font-bold">${loteEjemplo.totalReporte.toLocaleString('es-CL')}</span></div>
+              <div className="flex justify-between pt-3 border-t-2 border-green-200"><span className="text-gray-700 font-semibold">Diferencia:</span><span className="text-xl font-bold text-green-600 flex items-center gap-2"><CheckCircle size={20} />$0 ✓</span></div>
             </div>
           </div>
 
