@@ -6,6 +6,8 @@ import { Plus } from 'lucide-react'
 
 export default function AppControlDepositos(){
   const [vistaActual, setVistaActual] = useState<'lista'|'nuevo'|'detalle'>('lista')
+  const [selectedId, setSelectedId] = useState<number | undefined>(undefined)
+  const [refreshKey, setRefreshKey] = useState(0)
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -33,9 +35,9 @@ export default function AppControlDepositos(){
       </header>
 
       <main className="container mx-auto px-4 py-6">
-        {vistaActual === 'lista' && <VistaLista onVerDetalle={() => setVistaActual('detalle')} />}
-        {vistaActual === 'nuevo' && <VistaNuevoLote onGuardar={() => setVistaActual('lista')} />}
-        {vistaActual === 'detalle' && <VistaDetalle />}
+        {vistaActual === 'lista' && <VistaLista onVerDetalle={(id?: number) => { setSelectedId(id); setVistaActual('detalle') }} key={refreshKey} />}
+        {vistaActual === 'nuevo' && <VistaNuevoLote onGuardar={(id?: number) => { setSelectedId(id); setVistaActual('lista'); setRefreshKey(k => k + 1) }} />}
+        {vistaActual === 'detalle' && <VistaDetalle id={selectedId} />}
       </main>
     </div>
   )

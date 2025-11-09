@@ -1,8 +1,26 @@
-import React from 'react'
+import React, { useState } from 'react'
 import TarjetaPapeleta from './TarjetaPapeleta'
 import { Upload, Plus } from 'lucide-react'
+import { createLote } from '../utils/lotes'
 
-export default function VistaNuevoLote({ onGuardar }: { onGuardar: () => void }){
+export default function VistaNuevoLote({ onGuardar }: { onGuardar: (id?: number) => void }){
+  const [sucursal, setSucursal] = useState('')
+  const [totalReporte, setTotalReporte] = useState<number | ''>('')
+
+  function handleGuardar() {
+    // build a minimal lote using form fields; more fields can be added later
+    const nuevo = createLote({
+      fecha: new Date().toISOString().slice(0,10),
+      sucursal: sucursal || 'Sucursal Centro',
+      cantidadPapeletas: 1,
+      totalPapeletas: Number(totalReporte) || 0,
+      totalReporte: Number(totalReporte) || 0,
+      diferencia: 0,
+      estado: 'pendiente'
+    })
+    onGuardar(nuevo.id)
+  }
+
   return (
     <div className="max-w-4xl mx-auto">
       <div className="bg-white rounded-lg shadow-lg p-6 mb-6">
@@ -11,9 +29,9 @@ export default function VistaNuevoLote({ onGuardar }: { onGuardar: () => void })
 
         <div className="mt-6 pt-6 border-t border-gray-200">
           <label className="block text-sm font-bold text-gray-700 mb-2">📍 Sucursal *</label>
-          <select aria-label="Seleccionar sucursal" className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg font-semibold focus:ring-2 focus:border-transparent">
+          <select value={sucursal} onChange={(e) => setSucursal(e.target.value)} aria-label="Seleccionar sucursal" className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg font-semibold focus:ring-2 focus:border-transparent">
             <option value="">Seleccionar sucursal...</option>
-            <option value="sucursal-centro">Sucursal Centro</option>
+            <option value="Sucursal Centro">Sucursal Centro</option>
           </select>
           <p className="text-xs text-gray-500 mt-1">* Campo obligatorio - Selecciona la sucursal que realiza el depósito</p>
         </div>
@@ -44,7 +62,7 @@ export default function VistaNuevoLote({ onGuardar }: { onGuardar: () => void })
 
         <div className="mt-4">
           <label className="block text-sm font-semibold text-gray-700 mb-2">Monto según reporte de ventas</label>
-          <input type="number" placeholder="0.00" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent" />
+          <input value={totalReporte} onChange={(e) => setTotalReporte(e.target.value === '' ? '' : Number(e.target.value))} type="number" placeholder="0.00" className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:border-transparent" />
         </div>
 
         <div className="mt-4">
@@ -79,9 +97,9 @@ export default function VistaNuevoLote({ onGuardar }: { onGuardar: () => void })
         </div>
       </div>
 
-      <div className="flex gap-4">
-        <button onClick={onGuardar} className="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-300 transition">Cancelar</button>
-        <button className="flex-1 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition acd-primary-bg" aria-label="Guardar lote">💾 Guardar Lote</button>
+        <div className="flex gap-4">
+        <button onClick={() => onGuardar()} className="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-300 transition">Cancelar</button>
+        <button onClick={handleGuardar} className="flex-1 text-white py-3 rounded-lg font-semibold hover:opacity-90 transition acd-primary-bg" aria-label="Guardar lote">💾 Guardar Lote</button>
       </div>
     </div>
   )

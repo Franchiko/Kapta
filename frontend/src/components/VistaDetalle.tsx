@@ -1,24 +1,42 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { CheckCircle } from 'lucide-react'
 import type { Lote } from '../types/lote'
+import { getLote } from '../utils/lotes'
+import { listImagesByLote } from '../utils/storage'
+import ImageUploader from './ImageUploader'
+import ImageLightbox from './ImageLightbox'
 
-export default function VistaDetalle(){
+export default function VistaDetalle({ id }: { id?: number | undefined }){
+  const lote = id ? getLote(id) : undefined
+
+  if (!lote) {
+    return (
+      <div className="max-w-4xl mx-auto">
+        <div className="bg-white rounded-lg shadow p-6">
+          <p className="text-gray-700">No se encontró el lote seleccionado.</p>
+        </div>
+      </div>
+    )
+  }
+
   const loteEjemplo: Lote & { banco: string; observaciones?: string; papeletas: any[] } = {
-    id: 1,
-    fecha: '2025-11-06',
-    sucursal: 'Sucursal Centro',
+    // merge stored lote and some placeholders for UI fields
+    ...lote,
+    fecha: lote.fecha || new Date().toISOString().slice(0,10),
     banco: 'Banco de Chile',
-    totalPapeletas: 450.0,
-    totalReporte: 450.0,
-    diferencia: 0,
-    estado: 'validado',
-    observaciones: 'Depósito realizado sin problemas',
-    cantidadPapeletas: 3,
-    papeletas: [
-      { numero: '12345', fecha: '2025-11-04', monto: 150.0 },
-      { numero: '12346', fecha: '2025-11-05', monto: 150.0 },
-      { numero: '12347', fecha: '2025-11-06', monto: 150.0 }
-    ]
+    observaciones: '',
+    papeletas: []
+  }
+
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const imagens = listImagesByLote(loteEjemplo.id)
+
+  function openLightbox(idx: number) {
+    setLightboxIndex(idx)
+  }
+
+  function closeLightbox() {
+    setLightboxIndex(null)
   }
 
   return (
@@ -36,6 +54,27 @@ export default function VistaDetalle(){
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
         <div className="space-y-6">
+          {/* Thumbnails for images attached to this lote */}
+          <div className="bg-white rounded-lg shadow-lg p-4">
+            <h3 className="text-lg font-bold text-gray-800 mb-3">📷 Imágenes del Lote</h3>
+              <div className="grid grid-cols-3 gap-3">
+                {imagens.length === 0 && <div className="text-sm text-gray-500">No hay imágenes para este lote.</div>}
+                {imagens.map((img, idx) => (
+                  <div key={img.id} className="border rounded overflow-hidden">
+                    <button onClick={() => openLightbox(idx)} className="w-full h-24 block p-0">
+                      <img src={img.data} alt={img.name} className="w-full h-24 object-cover" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          {/* Image uploader to add images directly from detalle */}
+          <div className="bg-white rounded-lg shadow-lg p-4">
+            <h3 className="text-lg font-bold text-gray-800 mb-3">📤 Agregar imágenes</h3>
+            {/* ImageUploader component accepts loteId prop */}
+            <ImageUploader loteId={loteEjemplo.id} />
+          </div>
           <div className="bg-white rounded-lg shadow-lg p-6">
             <h3 className="text-lg font-bold text-gray-800 mb-4">📄 Papeletas ({loteEjemplo.papeletas.length})</h3>
             <div className="grid grid-cols-2 gap-3">
@@ -107,6 +146,7 @@ export default function VistaDetalle(){
           </div>
         </div>
       </div>
+      {lightboxIndex !== null && <ImageLightbox images={imagens.map(i => ({ src: i.data, alt: i.name }))} startIndex={lightboxIndex} onClose={closeLightbox} />}
     </div>
   )
 }
